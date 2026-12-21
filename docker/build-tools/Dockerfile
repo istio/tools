@@ -593,6 +593,7 @@ FROM ubuntu:noble AS base_os_context
 
 ENV DEBIAN_FRONTEND=noninteractive
 
+ENV CARGO_AUDITABLE_VERSION=0.7.8
 ENV CONTAINERD_VERSION=2.2.2-1~ubuntu.24.04~noble
 ENV DOCKER_VERSION=5:29.3.0-1~ubuntu.24.04~noble
 ENV DOCKER_BUILDX_VERSION=0.31.1-1~ubuntu.24.04~noble
@@ -682,6 +683,8 @@ RUN curl --proto '=https' -v --tlsv1.2 -sSf https://sh.rustup.rs | \
     /home/.cargo/bin/cargo install rustfilt &&\
     mv /home/.cargo/bin/* /usr/bin
 RUN cargo install rustfilt
+RUN cargo install cargo-auditable --version "${CARGO_AUDITABLE_VERSION}" --locked &&\
+    mv /home/.cargo/bin/cargo-auditable /usr/bin
 
 # Clean up stuff we don't need in the final image
 RUN rm -rf /var/lib/apt/lists/* \
